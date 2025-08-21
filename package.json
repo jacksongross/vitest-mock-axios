@@ -1,6 +1,6 @@
 {
   "name": "vitest-mock-axios",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Axios mock for Vitest",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -43,6 +43,6 @@
   },
   "dependencies": {
     "synchronous-promise": "^2.0.16",
-    "vitest": "^0.31.2"
+    "vitest": ">=0.31.2"
   }
 }
