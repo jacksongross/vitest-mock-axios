@@ -10,9 +10,9 @@ export interface HttpResponse {
 }
 
 interface Interceptor {
-    use: vi.Mock<[onFulfilled?: (value: any) => any | Promise<any>, onRejected?: (error: any) => any]>;
-    eject: vi.Mock<[void], [number]>;
-    clear: vi.Mock<[void], []>;
+    use: vi.Mock<(onFulfilled?: (value: any) => any | Promise<any>, onRejected?: (error: any) => any) => number>;
+    eject: vi.Mock<(position: number) => void>;
+    clear: vi.Mock<() => void>;
 }
 
 interface Interceptors {
@@ -31,16 +31,16 @@ interface AxiosDefaults {
 
 export interface AxiosAPI {
     // mocking Axios methods
-    get: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?]>;
-    post: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?, any?]>;
-    put: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?, any?]>;
-    patch: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?, any?]>;
-    delete: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?]>;
-    head: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?]>;
-    options: vi.Mock<[UnresolvedSynchronousPromise<any>], [string?, any?]>;
-    request: vi.Mock<[UnresolvedSynchronousPromise<any>], [any?]>;
-    all: vi.Mock<[Promise<any>], [any]>;
-    create: vi.Mock<[AxiosMockType], []>;
+    get: vi.Mock<(url?: string, config?: any) => UnresolvedSynchronousPromise<any>>;
+    post: vi.Mock<(url?: string, data?: any, config?: any) => UnresolvedSynchronousPromise<any>>;
+    put: vi.Mock<(url?: string, data?: any, config?: any) => UnresolvedSynchronousPromise<any>>;
+    patch: vi.Mock<(url?: string, data?: any, config?: any) => UnresolvedSynchronousPromise<any>>;
+    delete: vi.Mock<(url?: string, config?: any) => UnresolvedSynchronousPromise<any>>;
+    head: vi.Mock<(url?: string, config?: any) => UnresolvedSynchronousPromise<any>>;
+    options: vi.Mock<(url?: string, config?: any) => UnresolvedSynchronousPromise<any>>;
+    request: vi.Mock<(config?: any) => UnresolvedSynchronousPromise<any>>;
+    all: vi.Mock<(values: any) => Promise<any>>;
+    create: vi.Mock<() => AxiosMockType>;
     interceptors: Interceptors;
     defaults: AxiosDefaults;
     isAxiosError: (error: any) => boolean;
@@ -209,4 +209,4 @@ export interface AxiosMockRequestCriteria {
  * Axios object can be called like a function,
  * that's why we're defining it as a spy
  */
-export type AxiosMockType = AxiosAPI & AxiosMockAPI & vi.Mock<[UnresolvedSynchronousPromise<any>], [any?]>;
+export type AxiosMockType = AxiosAPI & AxiosMockAPI & vi.Mock<(config?: any) => UnresolvedSynchronousPromise<any>>;
